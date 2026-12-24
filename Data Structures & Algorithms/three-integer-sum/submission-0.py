@@ -1,32 +1,23 @@
 class Solution:
-    def threeSum(self, nums: List[int]) -> List[List[int]]:
-        nums.sort()
-        result = []
+    def threeSum (self,arr:List[int]) -> List[List[int]]:
+        arr.sort()
+        n = len(arr)
+        my_set = set()
+        for i in range (n):
+            j = i+1
+            k = n-1
+            while j < k :
+                total = arr[i] + arr[j] + arr[k]
 
-        for i in range (len(nums)):
-
-            if i > 0 and nums [i] == nums [ i - 1]:   #skip duplicate first elements
-                continue
-
-            left = i+1
-            right =len (nums) - 1
-
-            while left < right:
-                total = nums[i] + nums [left] + nums [right]
-                
-                if total == 0:
-                    result.append([nums[i],nums[left],nums[right]])
-                    
-                    left += 1
-                    right -= 1
-                    while left < right and nums [left] == nums [left - 1]:  #skip duplicate left values 
-                        left += 1  
-
-                    while left < right  and nums [right] ==nums[right + 1]:  # skip duplicate rt elements
-                        right -= 1
-
-                elif total < 0:
-                    left += 1
+                if total < 0 :
+                    j +=1
+                elif total > 0:
+                    k -=1
                 else:
-                    right -= 1       
-        return result   #TIME COMPLEXITY = O(n**2)
+                    my_set.add((arr[i],arr[j],arr[k]))
+                    j +=1
+                    k -=1
+        result = []
+        for triplet in my_set:
+            result.append(list(triplet)) 
+        return result                       # TC = 0(n**2)
