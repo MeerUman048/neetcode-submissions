@@ -5,7 +5,7 @@ class Solution:
 
         for i in range (len(nums)):
 
-            if i > 0 and nums [i] == nums [ i - 1]:
+            if i > 0 and nums [i] == nums [ i - 1]:   #skip duplicate first elements
                 continue
 
             left = i+1
@@ -19,10 +19,10 @@ class Solution:
                     
                     left += 1
                     right -= 1
-                    while left < right and nums [left] == nums [left - 1]:
-                        left += 1
+                    while left < right and nums [left] == nums [left - 1]:  #skip duplicate left values 
+                        left += 1  
 
-                    while left < right  and nums [right] ==nums[right + 1]:
+                    while left < right  and nums [right] ==nums[right + 1]:  # skip duplicate rt elements
                         right -= 1
 
                 elif total < 0:
